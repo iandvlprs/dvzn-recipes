@@ -1,0 +1,65 @@
+# Builds every book's PDF and attaches them to a GitHub release.
+#
+# Runs by itself when a release is published (Releases -> Draft a new release -> Publish).
+# Can also be run by hand from the Actions tab:
+#   - with a tag (e.g. v0.2): builds and attaches the PDFs to that existing release;
+#   - without a tag: builds the PDFs and keeps them as a downloadable zip on the run page.
+name: Build release PDFs
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the PDFs to (leave empty to only build them)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out the release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+
+      - name: Install pandoc, TeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended \
+            texlive-lang-chinese texlive-lang-japanese texlive-luatex \
+            fonts-dejavu fonts-noto-cjk fonts-noto-core fonts-lmodern
+
+      - name: Build every book
+        id: build
+        run: |
+          set +e
+          sh build.sh
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          ls -l */*.pdf
+
+      - name: Attach the PDFs to the release
+        if: github.event.release.tag_name != '' || inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" */*.pdf --clobber
+
+      - name: Keep the PDFs on the run page
+        uses: actions/upload-artifact@v4
+        with:
+          name: recipe-books-pdf
+          path: "*/*.pdf"
+
+      - name: Fail if any book did not build
+        if: steps.build.outputs.status != '0'
+        run: |
+          echo "One or more books failed to build; see the 'Build every book' step."
+          exit 1

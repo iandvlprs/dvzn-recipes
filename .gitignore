@@ -1,0 +1,90 @@
+# ---------------------------------------------------------------
+# Build output
+# PDFs are built from the Markdown and published as GitHub
+# Releases, not committed.
+# ---------------------------------------------------------------
+*.pdf
+
+# Pandoc / LaTeX intermediates (e.g. pandoc -s -o book.tex, latexmk)
+*.tex
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+_minted*/
+tex2pdf.*/
+
+# ---------------------------------------------------------------
+# macOS
+# ---------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ---------------------------------------------------------------
+# Windows
+# ---------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+
+# ---------------------------------------------------------------
+# Linux
+# ---------------------------------------------------------------
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ---------------------------------------------------------------
+# Editors and note apps
+# ---------------------------------------------------------------
+.obsidian/
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*.tmp
+.~lock.*#
+
+# ---------------------------------------------------------------
+# Private notes (not for the public repository)
+# ---------------------------------------------------------------
+RELEASE.md
+dev-doc/
