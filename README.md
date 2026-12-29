@@ -263,4 +263,3 @@ The recipe books (every `<code>/<code>.md` and the PDFs built from them) are lic
 **You may not** remove the credit, release the books or an adapted version under a more restrictive licence, or add terms or technical measures that stop others from doing what the licence allows.
 
 The books are provided as is, without any warranty. Contributions to this repository are accepted under the same licence.
-# dvzn-recipes
