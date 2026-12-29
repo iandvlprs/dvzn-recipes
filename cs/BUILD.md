@@ -1,0 +1,58 @@
+# Building the Czech (Čeština) book
+
+Builds `cs.pdf` from `cs.md`. For every language at once, see [../BUILD.md](../BUILD.md).
+
+| | |
+| --- | --- |
+| Engine | `xelatex` |
+| Fonts | DejaVu Sans |
+
+## 1. Install
+
+### Linux (Debian / Ubuntu)
+
+```bash
+sudo apt install pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu
+```
+
+### Windows
+
+1. **Pandoc:** `winget install JohnMacFarlane.Pandoc`, or the installer from [pandoc.org](https://pandoc.org/installing.html).
+2. **TeX:** `winget install MiKTeX.MiKTeX`, or the installer from [miktex.org](https://miktex.org/download). MiKTeX installs missing LaTeX packages on the first build: say yes when it asks, or set *Install missing packages* to **Always** in the MiKTeX Console.
+3. **Fonts:**
+
+   - **DejaVu Sans:** from [dejavu-fonts.github.io](https://dejavu-fonts.github.io/).
+
+   Unzip, select the font files, right-click and choose **Install for all users**.
+
+4. Close and reopen the terminal so the new programs are found.
+
+### macOS
+
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install pandoc
+brew install --cask mactex-no-gui
+brew install --cask font-dejavu
+```
+
+MacTeX is large (about 5 GB) but complete. Open a new Terminal window afterwards so the TeX paths are loaded.
+
+## 2. Build
+
+Linux and macOS:
+
+```bash
+./build.sh
+```
+
+Windows:
+
+```bat
+build.bat
+```
+
+Or run it directly: `pandoc cs.md -o cs.pdf --pdf-engine=xelatex`
+
+A clean build gives about 115–118 A4 pages, with page numbers (not `??`) in the index and every cross-reference. The first build can take a minute or two. If something goes wrong, see *Troubleshooting* in [../BUILD.md](../BUILD.md#troubleshooting).
